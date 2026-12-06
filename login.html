@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="MY IT ACADEMY — sign in">
+  <title>MY IT ACADEMY — Login</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+:root{color-scheme:dark;--bg:#0d1117;--c:#161b22;--c2:#1d2430;--b:#30363d;--t:#e6edf3;--m:#9aa4af;--a:#58a6ff;--ab:#1f6feb;--g:#3fb950;--r:#f85149;--sh:0 1px 2px #0007;box-sizing:border-box}
+:root[data-theme=light]{color-scheme:light;--bg:#eef1f5;--c:#fff;--c2:#f3f5f8;--b:#d4dbe3;--t:#1f2328;--m:#586069;--a:#0969da;--ab:#0969da;--g:#1a7f37;--r:#cf222e;--sh:0 1px 3px #1b1f2420}
+*{box-sizing:border-box}html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--t);font:17px/1.75 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--c);border-bottom:1px solid var(--b);box-shadow:var(--sh);padding:10px 16px;display:flex;gap:8px;align-items:center;z-index:5}
+header .brand{font-size:19px;font-weight:700;letter-spacing:.3px;flex:1;color:var(--t);text-decoration:none}header .brand span{color:var(--a)}
+main{width:100%;max-width:760px;margin:0 auto;padding:24px 16px;display:flex;align-items:center;justify-content:center;flex:1}
+.auth-card{width:min(100%,460px);background:var(--c);border:1px solid var(--b);border-radius:14px;padding:26px 26px 24px;box-shadow:var(--sh);margin:auto}
+.kicker{font-size:13px;color:var(--a);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:29px;line-height:1.25;margin:0 0 7px}h2,h3{margin:.6em 0 .3em}
+.description{color:var(--m);font-size:15px;margin:0 0 20px}
+.field{margin:14px 0}.field label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+button,input{font:inherit;font-size:16px;color:var(--t);background:var(--c2);border:1px solid var(--b);border-radius:10px;padding:10px 14px}
+input{width:100%;min-width:0}input::placeholder{color:var(--m);opacity:.8}
+button{cursor:pointer;transition:border-color .15s,background .15s}button:hover{border-color:var(--a)}button:disabled{opacity:.65;cursor:wait}
+button.p{width:100%;background:var(--ab);color:#fff;border-color:var(--ab);font-weight:600;margin-top:8px}button.p:hover{filter:brightness(1.12)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.switch-line{text-align:center;color:var(--m);font-size:14px;margin:20px 0 0}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.notice{display:none;margin:14px 0 0;padding:11px 13px;border:1px solid var(--b);border-radius:10px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.notice.show{display:block}.notice.error{border-color:var(--r);color:var(--r);background:color-mix(in srgb,var(--r) 9%,var(--c))}.notice.success{border-color:var(--g);color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--c))}.notice.info{color:var(--m);background:var(--c2)}
+footer{padding:0 16px 20px;text-align:center;color:var(--m);font-size:12px}
+@media(max-width:560px){main{padding:16px 12px}.auth-card{padding:22px 18px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-motion=reduce] *{transition:none!important;animation:none!important}
+</style>
+  <script>
+(function(){
+  try {
+    const s = JSON.parse(localStorage.getItem("mia-set") || "{}");
+    let theme = s.theme || "auto";
+    if (theme === "auto") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.lang = s.lang || "kaa";
+    const accents = {
+      blue: [["#58a6ff", "#1f6feb"], ["#0969da", "#0969da"]],
+      green: [["#3fb950", "#238636"], ["#1a7f37", "#1a7f37"]],
+      purple: [["#a371f7", "#8957e5"], ["#8250df", "#8250df"]],
+      orange: [["#f0883e", "#d1620d"], ["#bc4c00", "#bc4c00"]],
+      pink: [["#f778ba", "#c9348a"], ["#bf3989", "#bf3989"]]
+    };
+    const pair = (accents[s.accent] || accents.blue)[theme === "light" ? 1 : 0];
+    document.documentElement.style.setProperty("--a", pair[0]);
+    document.documentElement.style.setProperty("--ab", pair[1]);
+    document.documentElement.dataset.motion = s.motion ? "reduce" : "";
+  } catch (e) {}
+})();
+</script>
+</head>
+<body data-page="login">
+  <header>
+    <span class="brand">MY IT <span>ACADEMY</span></span>
+  </header>
+  <main>
+    <section class="auth-card" aria-labelledby="pageTitle">
+      <p class="kicker" id="kicker">MY IT ACADEMY</p>
+      <h1 id="pageTitle">Akkauntqa kiriw</h1>
+      <p class="description" id="pageDescription">Oqıw progressińdi saqlaw ushın kiriń.</p>
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="email" id="emailLabel">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password" id="passwordLabel">Parol</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+        </div>
+        <button class="p" type="submit" id="submitBtn">Kiriw</button>
+      </form>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      <p class="switch-line"><span id="switchBefore">Akkauntıńız joq pa?</span> <a href="./registration.html" id="switchLink">Dizimnen ótiw</a></p>
+    </section>
+  </main>
+  <footer>MY IT ACADEMY</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>

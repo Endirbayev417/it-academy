@@ -1,0 +1,7 @@
+cd my-it-academy
+git init
+git add .
+git commit -m "MY IT ACADEMY birinshi versiya"
+git branch -M main
+git remote add origin https://github.com/<username>/my-it-academy.git
+git push -u origin main
