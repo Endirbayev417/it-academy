@@ -7,20 +7,34 @@
   <meta name="description" content="MY IT ACADEMY — create an account">
   <title>MY IT ACADEMY — Registration</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <style>
-:root{color-scheme:dark;--bg:#0d1117;--c:#161b22;--c2:#1d2430;--b:#30363d;--t:#e6edf3;--m:#9aa4af;--a:#58a6ff;--ab:#1f6feb;--g:#3fb950;--r:#f85149;--sh:0 1px 2px #0007;box-sizing:border-box}
-:root[data-theme=light]{color-scheme:light;--bg:#eef1f5;--c:#fff;--c2:#f3f5f8;--b:#d4dbe3;--t:#1f2328;--m:#586069;--a:#0969da;--ab:#0969da;--g:#1a7f37;--r:#cf222e;--sh:0 1px 3px #1b1f2420}
+:root{color-scheme:dark;--bg:#0d1117;--c:#161b22;--c2:#1d2430;--b:#30363d;--t:#e6edf3;--m:#9aa4af;--a:#58a6ff;--ab:#1f6feb;--g:#3fb950;--r:#f85149;--y:#d29922;--sh:0 1px 2px #0007;box-sizing:border-box}
+:root[data-theme=light]{color-scheme:light;--bg:#eef1f5;--c:#fff;--c2:#f3f5f8;--b:#d4dbe3;--t:#1f2328;--m:#586069;--a:#0969da;--ab:#0969da;--g:#1a7f37;--r:#cf222e;--y:#9a6700;--sh:0 1px 3px #1b1f2420}
 *{box-sizing:border-box}html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--t);font:17px/1.75 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--c);border-bottom:1px solid var(--b);box-shadow:var(--sh);padding:10px 16px;display:flex;gap:8px;align-items:center;z-index:5}
-header .brand{font-size:19px;font-weight:700;letter-spacing:.3px;flex:1;color:var(--t);text-decoration:none}header .brand span{color:var(--a)}
+
+header .brand{font-size:19px;font-weight:700;letter-spacing:.3px;flex:1;color:var(--t);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+header .brand img{width:28px;height:28px;border-radius:8px}
+header .brand span{color:var(--a)}
+.hdr-tools{display:flex;align-items:center;gap:6px}
+.hdr-tools select,.hdr-tools button{padding:6px 10px;font-size:14px;border-radius:9px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:44px}
+.pw-eye{position:absolute;right:6px;width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--m);display:grid;place-items:center;border-radius:8px;font-size:16px}
+.pw-eye:hover{color:var(--t);background:var(--b)}
+.pw-meter{height:5px;border-radius:5px;background:var(--b);overflow:hidden;margin-top:8px}
+.pw-meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.pw-hint{font-size:12.5px;color:var(--m);margin-top:4px;min-height:18px}
+
 main{width:100%;max-width:760px;margin:0 auto;padding:24px 16px;display:flex;align-items:center;justify-content:center;flex:1}
 .auth-card{width:min(100%,460px);background:var(--c);border:1px solid var(--b);border-radius:14px;padding:26px 26px 24px;box-shadow:var(--sh);margin:auto}
 .kicker{font-size:13px;color:var(--a);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
 h1{font-size:29px;line-height:1.25;margin:0 0 7px}h2,h3{margin:.6em 0 .3em}
 .description{color:var(--m);font-size:15px;margin:0 0 20px}
 .field{margin:14px 0}.field label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
-button,input{font:inherit;font-size:16px;color:var(--t);background:var(--c2);border:1px solid var(--b);border-radius:10px;padding:10px 14px}
+button,input,select{font:inherit;font-size:16px;color:var(--t);background:var(--c2);border:1px solid var(--b);border-radius:10px;padding:10px 14px}
 input{width:100%;min-width:0}input::placeholder{color:var(--m);opacity:.8}
 button{cursor:pointer;transition:border-color .15s,background .15s}button:hover{border-color:var(--a)}button:disabled{opacity:.65;cursor:wait}
 button.p{width:100%;background:var(--ab);color:#fff;border-color:var(--ab);font-weight:600;margin-top:8px}button.p:hover{filter:brightness(1.12)}
@@ -59,7 +73,16 @@ footer{padding:0 16px 20px;text-align:center;color:var(--m);font-size:12px}
 </head>
 <body data-page="registration">
   <header>
-    <span class="brand">MY IT <span>ACADEMY</span></span>
+    <a class="brand" href="./index.html"><img src="assets/icon-192.png" alt="">MY IT <span>ACADEMY</span></a>
+    <div class="hdr-tools">
+      <select id="langSelect" aria-label="Language">
+        <option value="kaa">KAA</option>
+        <option value="ru">RU</option>
+        <option value="uz">UZ</option>
+        <option value="en">EN</option>
+      </select>
+      <button type="button" id="themeToggle" aria-label="Theme">☀️</button>
+    </div>
   </header>
   <main>
     <section class="auth-card" aria-labelledby="pageTitle">
@@ -73,11 +96,19 @@ footer{padding:0 16px 20px;text-align:center;color:var(--m);font-size:12px}
         </div>
         <div class="field">
           <label for="password" id="passwordLabel">Parol (keminde 8 belgi)</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="button" class="pw-eye" data-target="password" aria-label="Show password">👁</button>
+          </div>
+          <div class="pw-meter"><i id="pwBar"></i></div>
+          <div class="pw-hint" id="pwHint"></div>
         </div>
         <div class="field">
           <label for="passwordConfirm" id="confirmLabel">Paroldı tastıyıqlaw</label>
-          <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required>
+          <div class="pw-wrap">
+            <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="button" class="pw-eye" data-target="passwordConfirm" aria-label="Show password">👁</button>
+          </div>
         </div>
         <button class="p" type="submit" id="submitBtn">Dizimnen ótiw</button>
       </form>
