@@ -8,6 +8,9 @@ const items=[
 const nav=document.createElement("nav");nav.id="bnav";
 items.forEach(([k,fn,icon])=>{const b=document.createElement("button");b.dataset.k=k;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span></span>`;b.onclick=fn;nav.appendChild(b)});
 document.body.appendChild(nav);
-function update(){const v=view=="lesson"||view=="exam"?"all":view;[...nav.children].forEach((b,i)=>{b.classList.toggle("on",b.dataset.k==v);b.lastChild.textContent=(T[ST.lang]||T.kaa)[i]})}
-new MutationObserver(update).observe(app,{childList:true});update();
+const me=document.createElement("div");me.id="me";me.innerHTML='<div class="nm"><span></span><em></em></div><div class="bar"><i></i></div>';me.onclick=()=>go("acct");document.querySelector("header").appendChild(me);
+const G={kaa:"Miyman",ru:"Гость",uz:"Mehmon",en:"Guest"};
+function header(){const m=(user&&user.user_metadata)||{},name=m.full_name||m.name||(user&&user.email?user.email.split("@")[0]:G[ST.lang]||G.kaa),p=Math.round(L.filter(x=>st(x.id)==2).length/L.length*100);me.querySelector("span").textContent=name;me.querySelector("em").textContent=p+"%";me.querySelector(".bar i").style.width=p+"%"}
+function update(){header();const v=view=="lesson"||view=="exam"?"all":view;[...nav.children].forEach((b,i)=>{b.classList.toggle("on",b.dataset.k==v);b.lastChild.textContent=(T[ST.lang]||T.kaa)[i]})}
+new MutationObserver(update).observe(app,{childList:true,subtree:true});update();if(window.sbReady)window.sbReady.then(update);
 })();
