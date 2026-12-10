@@ -37,4 +37,3 @@ MIT — `LICENSE` faylına qara.
 - `supabase-config.js` — Project URL hám publishable/anon key.
 - `supabase.sql` — progress kestesi hám RLS qaǵıydaları (kerek bolsa SQL Editor'de islet).
 
-Tolıq sazlaw boyınsha qollanba: `AUTH_SETUP_RU.md`.
