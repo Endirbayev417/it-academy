@@ -150,3 +150,4 @@ html[data-motion=reduce] *{animation:none!important;transition:none!important}
 .les-r{display:flex;align-items:center;gap:8px;flex:none}
 .les-star{color:#d29922;font-size:15px}
 .ux-kbd{font-size:12px;color:var(--m);margin-top:8px;text-align:center}
+.gm{margin:12px 0}.gm .card{margin:0}
