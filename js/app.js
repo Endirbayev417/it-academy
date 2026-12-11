@@ -85,6 +85,7 @@ return esc(s).split(/\s+(?=\d\)\s)/).map(p=>{const m=p.match(/^(\d)\)\s*([\s\S]*
 function render(){
 if(view=="home"){const done=L.filter(x=>st(x.id)==2),nx=L.find(x=>st(x.id)!=2),last=L.find(x=>x.id==S.last),sc=Object.values(S.sc),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0,td=Math.floor((S.day[dk()]||0)/60),gp=ST.goal?Math.min(100,td/ST.goal*100):0;
 app.innerHTML=`<h2>${t("welcome")}</h2><div class="card"><div class="s">${t("overall")}</div><div class="n">${Math.round(done.length/L.length*100)}%</div><div class="bar"><i style="width:${done.length/L.length*100}%"></i></div></div>
+${gmCard()}
 ${ST.goal?`<div class="card"><div class="row" style="justify-content:space-between"><span class="s">${t("today")}</span><span class="s ${td>=ST.goal?'fbk g':''}">${td>=ST.goal?I.ok:''}${Math.min(td,ST.goal)} / ${ST.goal} ${t("min")}</span></div><div class="bar" style="margin-top:8px"><i style="width:${gp}%"></i></div></div>`:""}
 <div class="grid"><div class="card"><div class="n">${done.length}/${L.length}</div><div class="s">${t("done")}</div></div><div class="card"><div class="n">${avg}%</div><div class="s">${t("avg")}</div></div><div class="card"><div class="n">${Math.round(S.time/60)} ${t("min")}</div><div class="s">${t("time")}</div></div><div class="card"><div class="n">${L.filter(x=>st(x.id)==3).length}</div><div class="s">${t("redo")}</div></div></div>
 <div class="row" style="margin-top:12px">${last?`<button class="p" onclick="go('lesson','${last.id}')">${I.play}${t("cont")}: ${esc(ti(last))}</button>`:""}${nx?`<button onclick="go('lesson','${nx.id}')">${t("next")}: ${esc(ti(nx))}</button>`:""}</div>
@@ -128,7 +129,7 @@ ${Qx(x).length?sec("test",I.test,t("sTest"),`<div id="quiz"></div>`):""}
 <div class="row nav"><button onclick="nav(-1)">${I.left}${t("prev")}</button><button class="p" onclick="nav(1)">${t("next")}${I.right}</button></div><div class="ux-kbd">${t("uxKbd")}</div>`;
 if(Qx(x).length)quiz(x,0,0);loadAsk(x.id)}
 function nav(d){const i=L.findIndex(y=>y.id==cur)+d;if(i>=0&&i<L.length)go('lesson',L[i].id)}
-function quiz(x,i,sc){const z=$("quiz");if(i>=Qx(x).length){const p=Math.round(sc/Qx(x).length*100);S.sc[x.id]=p;S.st[x.id]=p>=60?2:3;save();z.innerHTML=`<div class="card"><div class="n">${p}%</div>${p>=60?'<span class="fbk g">'+I.ok+t("passed")+'</span>':'<span class="fbk r">'+I.retry+t("failed")+'</span>'}<br><button onclick="quiz(L.find(y=>y.id==cur),0,0)">${t("retake")}</button></div>`;return}
+function quiz(x,i,sc){const z=$("quiz");if(i>=Qx(x).length){const p=Math.round(sc/Qx(x).length*100);S.sc[x.id]=p;gmQuiz(x.id,sc,Qx(x).length,p);S.st[x.id]=p>=60?2:3;save();z.innerHTML=`<div class="card"><div class="n">${p}%</div>${p>=60?'<span class="fbk g">'+I.ok+t("passed")+'</span>':'<span class="fbk r">'+I.retry+t("failed")+'</span>'}<br><button onclick="quiz(L.find(y=>y.id==cur),0,0)">${t("retake")}</button></div>`;return}
 const q=Qx(x)[i];z.innerHTML=`<div class="card"><b>${i+1}/${Qx(x).length}. ${esc(q[0])}</b>${q[1].map((o,k)=>`<button class="opt" onclick="ans(${i},${k},${sc})">${esc(o)}</button>`).join("")}<div id="fb"></div></div>`}
 function ans(i,k,sc){const x=L.find(y=>y.id==cur),q=Qx(x)[i],ok=k==q[2],b=document.querySelectorAll(".opt");b.forEach((e,j)=>{e.disabled=true;if(j==q[2])e.classList.add("ok");else if(j==k)e.classList.add("bad")});$("fb").innerHTML=`<p>${ok?'<b class="fbk g">'+I.ok+t("right")+'</b> ':'<b class="fbk r">'+I.cross+t("wrong")+'</b> '}${esc(q[3])}</p><button class="p" onclick="quiz(L.find(y=>y.id==cur),${i+1},${sc+(ok?1:0)})">${t("go")}</button>`}
 const VP={kaa:["uz","tr"],uz:["uz","tr"],ru:["ru"],en:["en"]},VC={ru:"ru-RU",en:"en-US",uz:"uz-UZ",kaa:"tr-TR"};
@@ -145,7 +146,7 @@ function say(txt,l){if(!window.speechSynthesis)return alert(t("noaudio"));l=l||"
 function speak(){const x=LX(L.find(y=>y.id==cur)),l=isTr(x)?ST.lang:"kaa";say([ti(x,l),whyOf(x),bodyOf(x),x.ex,x.more].filter(Boolean).join(". "),l)}
 async function runPy(){const o=$("out");o.textContent=t("loading");try{if(!window.pyo){await new Promise((r,j)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js";s.onload=r;s.onerror=j;document.head.appendChild(s)});window.pyo=await loadPyodide()}let tx="";pyo.setStdout({batched:m=>tx+=m+"\n"});await pyo.runPythonAsync($("src").innerText);o.textContent=tx||t("noout")}catch(e){o.textContent=t("err")+e.message}}
 function stopA(){try{speechSynthesis.cancel()}catch(e){}}
-setInterval(()=>{if(view=="lesson"&&!document.hidden){S.time+=10;S.day[dk()]=(S.day[dk()]||0)+10;save()}},10000);
+setInterval(()=>{if(view=="lesson"&&!document.hidden){S.time+=10;S.day[dk()]=(S.day[dk()]||0)+10;gmTick();save()}},10000);
 /* ---------- settings panel ---------- */
 const RATES=[0.8,1,1.3,1.6,2];
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
@@ -232,7 +233,7 @@ back:["Sabaqlarǵa qaytıw","К урокам","Darslarga qaytish","Back to lesso
 let EX=null;
 function examStart(){const m=+cur;let qs=[];L.filter(x=>x.m==m).forEach(x=>Qx(x).forEach(q=>qs.push(SH(q))));qs=qs.sort(()=>Math.random()-.5).slice(0,10);EX={m,qs,i:0,sc:0};examShow()}
 function examShow(){const e=EX;if(!e.qs.length){app.innerHTML='<div class="card">-</div>';return}
-if(e.i>=e.qs.length){const p=Math.round(e.sc/e.qs.length*100);S.ex=S.ex||{};S.ex[e.m]=Math.max(S.ex[e.m]||0,p);save();app.innerHTML=`<div class="card"><div class="n">${p}%</div><p>${e.sc}/${e.qs.length}</p><p>${p>=70?pt("pass"):pt("retry")}</p><div class="row"><button class="p" onclick="examStart()">${pt("again")}</button><button onclick="go('all')">${pt("back")}</button></div></div>`;return}
+if(e.i>=e.qs.length){const p=Math.round(e.sc/e.qs.length*100);S.ex=S.ex||{};S.ex[e.m]=Math.max(S.ex[e.m]||0,p);gmExam(e.m,p);save();app.innerHTML=`<div class="card"><div class="n">${p}%</div><p>${e.sc}/${e.qs.length}</p><p>${p>=70?pt("pass"):pt("retry")}</p><div class="row"><button class="p" onclick="examStart()">${pt("again")}</button><button onclick="go('all')">${pt("back")}</button></div></div>`;return}
 const q=e.qs[e.i];app.innerHTML=`<div class="s">${MM(e.m,ST.lang)} · ${e.i+1}/${e.qs.length}</div><div class="card"><b>${esc(q[0])}</b>${q[1].map((o,k)=>`<button class="opt" onclick="examAns(${k})">${esc(o)}</button>`).join("")}<div id="fb"></div></div>`}
 function examAns(k){const e=EX,q=e.qs[e.i],ok=k==q[2];if(ok)e.sc++;document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j==q[2])b.classList.add("ok");else if(j==k)b.classList.add("bad")});$("fb").innerHTML=`<p>${ok?"✅":"❌"} ${esc(q[3])}</p><button class="p" onclick="EX.i++;examShow()">${t("next")}</button>`}
 
