@@ -7,6 +7,6 @@ new MutationObserver(card).observe(app,{childList:true});card();
 try{await window.sbReady}catch(e){}
 if(typeof sb=="undefined"||!sb)return;
 try{const {data}=await sb.from("lesson_overrides").select("*");let n=0;(data||[]).forEach(o=>{const f=o.fields||{};if(o.lang=="kaa"){const l=L.find(y=>y.id==o.lesson_id);if(l){Object.assign(l,f);n++}}else if(typeof TRX!="undefined"&&TRX[o.lang]){TRX[o.lang][o.lesson_id]=Object.assign(TRX[o.lang][o.lesson_id]||{},f);n++}});if(n)render()}catch(e){}
-if(user){try{const {data}=await sb.from("profiles").select("blocked").eq("user_id",user.id).maybeSingle();if(data&&data.blocked){await logout();alert("Akkaunt bloklang\u0131 / Аккаунт заблокирован");return}}catch(e){}
+if(user){try{const {data}=await sb.from("students").select("blocked").eq("user_id",user.id).maybeSingle();if(data&&data.blocked){await logout();alert("Akkaunt bloklang\u0131 / Аккаунт заблокирован");return}}catch(e){}
 try{const r=await sb.rpc("is_admin");adm=r.data===true;document.getElementById("xcard")?.remove();card()}catch(e){}}
 })();

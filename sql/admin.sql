@@ -1,27 +1,27 @@
 -- MY IT ACADEMY: админ-панель, домашние задания, блокировка. Запустить ОДИН раз в Supabase -> SQL Editor.
 -- 1) ВПИШИТЕ СВОЙ EMAIL в последней строке файла (сначала зарегистрируйтесь на сайте этим email).
 
-create table if not exists public.profiles (user_id uuid primary key references auth.users(id) on delete cascade, email text, premium boolean default false, created_at timestamptz default now());
-alter table public.profiles add column if not exists blocked boolean not null default false;
-alter table public.profiles add column if not exists created_at timestamptz default now();
-alter table public.profiles enable row level security;
+create table if not exists public.students (user_id uuid primary key references auth.users(id) on delete cascade, email text, premium boolean default false, created_at timestamptz default now());
+alter table public.students add column if not exists blocked boolean not null default false;
+alter table public.students add column if not exists created_at timestamptz default now();
+alter table public.students enable row level security;
 
-insert into public.profiles(user_id,email) select id,email from auth.users on conflict do nothing;
+insert into public.students(user_id,email) select id,email from auth.users on conflict do nothing;
 create or replace function public.mia_new_user() returns trigger language plpgsql security definer set search_path=public as $$
-begin insert into public.profiles(user_id,email) values(new.id,new.email) on conflict do nothing; return new; end $$;
+begin insert into public.students(user_id,email) values(new.id,new.email) on conflict do nothing; return new; end $$;
 drop trigger if exists mia_new_user on auth.users;
 create trigger mia_new_user after insert on auth.users for each row execute function public.mia_new_user();
 
 create table if not exists public.admins (user_id uuid primary key references auth.users(id) on delete cascade);
 alter table public.admins enable row level security;
 create or replace function public.is_admin() returns boolean language sql security definer stable set search_path=public as $$ select exists(select 1 from public.admins where user_id=auth.uid()) $$;
-create or replace function public.is_blocked() returns boolean language sql security definer stable set search_path=public as $$ select coalesce((select blocked from public.profiles where user_id=auth.uid()),false) $$;
+create or replace function public.is_blocked() returns boolean language sql security definer stable set search_path=public as $$ select coalesce((select blocked from public.students where user_id=auth.uid()),false) $$;
 drop policy if exists mia_admins_self on public.admins; create policy mia_admins_self on public.admins for select to authenticated using (user_id=auth.uid());
 
 -- профили: ученик видит свой, админ видит и меняет все
-drop policy if exists mia_prof_own on public.profiles; create policy mia_prof_own on public.profiles for select to authenticated using (user_id=auth.uid() or public.is_admin());
-drop policy if exists mia_prof_admin_upd on public.profiles; create policy mia_prof_admin_upd on public.profiles for update to authenticated using (public.is_admin()) with check (public.is_admin());
-grant select on public.profiles to authenticated; grant update on public.profiles to authenticated;
+drop policy if exists mia_prof_own on public.students; create policy mia_prof_own on public.students for select to authenticated using (user_id=auth.uid() or public.is_admin());
+drop policy if exists mia_prof_admin_upd on public.students; create policy mia_prof_admin_upd on public.students for update to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.students to authenticated; grant update on public.students to authenticated;
 
 -- прогресс: админ читает всё, заблокированный не пишет
 drop policy if exists mia_progress_admin_sel on public.progress; create policy mia_progress_admin_sel on public.progress for select to authenticated using (public.is_admin());
