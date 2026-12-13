@@ -57,4 +57,4 @@ revoke all on function public.admin_delete_user(uuid) from public, anon; grant e
 grant execute on function public.is_admin(), public.is_blocked() to authenticated, anon;
 
 -- >>> ВПИШИТЕ СВОЙ EMAIL и запустите: <<<
-insert into public.admins(user_id) select id from auth.users where email='ВАШ_EMAIL@example.com' on conflict do nothing;
+insert into public.admins(user_id) select id from auth.users where email='bendirbayev@gmail.com' on conflict do nothing;
