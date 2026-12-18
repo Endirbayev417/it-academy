@@ -2,20 +2,20 @@
 (()=>{
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=t=>{const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(say.t);say.t=setTimeout(()=>m.style.display="none",3500)};
-let tab="stats",P=[],PR={},HW=[],SUB=[],TOTAL=76;
+let tab="stats",P=[],PR={},HW=[],SUB=[],AN=[],TG=0,TOTAL=76;
 const ids=[];TT.forEach((a,m)=>a.forEach((_,i)=>ids.push(m+"-"+i)));TOTAL=ids.length;
 const done=d=>Object.values((d&&d.st)||{}).filter(v=>v==2).length;
 const ago=t=>{if(!t)return"—";const m=(Date.now()-new Date(t))/6e4;return m<60?Math.round(m)+" мин назад":m<1440?Math.round(m/60)+" ч назад":Math.round(m/1440)+" дн назад"};
 let box;const $=id=>box.querySelector('[id="'+id+'"]');
 async function mount(el){box=el;box.innerHTML='<div class="card"><b>⚙️ Админ-панель</b></div><div id="root"></div><div id="msg"></div>';await load();shell()}
-async function load(){const [a,b,c,d]=await Promise.all([sb.from("students").select("*").order("created_at",{ascending:false}),sb.from("progress").select("user_id,data,updated_at"),sb.from("homework").select("*").order("created_at",{ascending:false}),sb.from("submissions").select("*").order("created_at",{ascending:false})]);
- P=a.data||[];PR={};(b.data||[]).forEach(x=>PR[x.user_id]=x);HW=c.data||[];SUB=d.data||[];[a,b,c,d].forEach(x=>{if(x.error)say(x.error.message)})}
-function shell(){const T=[["stats","📊 Статистика"],["users","👥 Ученики"],["hw","📝 Домашние"],["les","✏️ Уроки"]];
+async function load(){const [a,b,c,d,e,f]=await Promise.all([sb.from("students").select("*").order("created_at",{ascending:false}),sb.from("progress").select("user_id,data,updated_at"),sb.from("homework").select("*").order("created_at",{ascending:false}),sb.from("submissions").select("*").order("created_at",{ascending:false}),sb.from("announcements").select("*").order("created_at",{ascending:false}),sb.from("tg_links").select("user_id,chat_id").not("chat_id","is",null)]);
+ P=a.data||[];PR={};(b.data||[]).forEach(x=>PR[x.user_id]=x);HW=c.data||[];SUB=d.data||[];AN=e.data||[];TG=(f.data||[]).length;[a,b,c,d,e,f].forEach(x=>{if(x.error)say(x.error.message)})}
+function shell(){const T=[["stats","📊 Статистика"],["users","👥 Ученики"],["hw","📝 Домашние"],["ann","📢 Объявления"],["les","✏️ Уроки"]];
  $("root").innerHTML='<nav>'+T.map(([k,n])=>`<button data-k="${k}" class="${k==tab?"on":""}">${n}</button>`).join("")+'</nav><div id="view"></div>';
- box.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});({stats,users,hw,les})[tab]()}
+ box.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});({stats,users,hw,ann,les})[tab]()}
 function stats(){const now=Date.now(),act=d=>P.filter(p=>PR[p.user_id]&&now-new Date(PR[p.user_id].updated_at)<d*864e5).length;
  const avg=P.length?Math.round(P.reduce((s,p)=>s+done((PR[p.user_id]||{}).data),0)/P.length/TOTAL*100):0,pend=SUB.filter(s=>s.status=="new").length;
- $("view").innerHTML=`<div class="grid">${[["Всего учеников",P.length],["Активны за 24 ч",act(1)],["Активны за 7 дней",act(7)],["Заблокировано",P.filter(p=>p.blocked).length],["Средний прогресс",avg+"%"],["ДЗ ждут проверки",pend]].map(([a,b])=>`<div class="card"><div class="big">${b}</div><div class="s">${a}</div></div>`).join("")}</div>`}
+ $("view").innerHTML=`<div class="grid">${[["Всего учеников",P.length],["Активны за 24 ч",act(1)],["Активны за 7 дней",act(7)],["Заблокировано",P.filter(p=>p.blocked).length],["Средний прогресс",avg+"%"],["ДЗ ждут проверки",pend],["Подключили Telegram",TG]].map(([a,b])=>`<div class="card"><div class="big">${b}</div><div class="s">${a}</div></div>`).join("")}</div>`}
 function users(){if(!$("q"))$("view").innerHTML='<div class="card"><input id="q" placeholder="Поиск по email" oninput="MA.rows()"><div class="tw"><table id="tbl"></table></div></div>';rows()}
 function rows(){const q=$("q").value||"";
  const r=P.filter(p=>(p.email||"").toLowerCase().includes(q.toLowerCase())).map(p=>{const pr=PR[p.user_id],n=done(pr&&pr.data),pc=Math.round(n/TOTAL*100);
@@ -28,7 +28,11 @@ function hw(){const lessons=ids.map(i=>`<option value="${i}">${i.replace("-","."
  $("view").innerHTML=`<div class="card"><b>Новое задание</b><input id="ht" placeholder="Название"><textarea id="hb" placeholder="Описание задания"></textarea><div class="row"><select id="hl"><option value="">Без привязки к уроку</option>${lessons}</select><input id="hd" type="date"></div><button class="btn p" onclick="MA.addHw()">Добавить задание</button></div>${list}`}
 async function addHw(){const t=$("ht").value.trim();if(!t)return say("Введите название");const {error}=await sb.from("homework").insert({title:t,body:$("hb").value,lesson_id:$("hl").value||null,due:$("hd").value||null});if(error)return say(error.message);say("Добавлено");await load();hw()}
 async function delHw(id){if(!confirm("Удалить задание и все ответы?"))return;const {error}=await sb.from("homework").delete().eq("id",id);if(error)return say(error.message);await load();hw()}
-async function grade(id){const g=$("g"+id).value;const {error}=await sb.from("submissions").update({grade:g===""?null:+g,comment:$("c"+id).value,status:"checked"}).eq("id",id);if(error)return say(error.message);say("Сохранено");await load();hw()}
+async function grade(id){const g=$("g"+id).value;const {error}=await sb.from("submissions").update({grade:g===""?null:+g,comment:$("c"+id).value,status:"checked",tg_notified:false}).eq("id",id);if(error)return say(error.message);say("Сохранено");await load();hw()}
+function ann(){const list=AN.map(n=>`<div class="card"><b>${esc(n.title)}</b> <span class="s">${ago(n.created_at)} · ${n.sent?"отправлено":"ждёт отправки ботом"}</span><div class="s" style="white-space:pre-wrap;margin:6px 0">${esc(n.body)}</div><button class="btn d" onclick="MA.delAnn('${n.id}')">Удалить</button></div>`).join("");
+ $("view").innerHTML=`<div class="card"><b>Новое объявление</b><div class="s">Бот разошлёт его всем, кто подключил Telegram (подключили: ${TG}).</div><input id="at" placeholder="Заголовок"><textarea id="ab" placeholder="Текст"></textarea><button class="btn p" onclick="MA.addAnn()">Отправить всем</button></div>${list}`}
+async function addAnn(){const t=$("at").value.trim();if(!t)return say("Введите заголовок");const {error}=await sb.from("announcements").insert({title:t,body:$("ab").value});if(error)return say(error.message);say("Добавлено: бот отправит в течение минуты");await load();ann()}
+async function delAnn(id){if(!confirm("Удалить объявление?"))return;const {error}=await sb.from("announcements").delete().eq("id",id);if(error)return say(error.message);await load();ann()}
 const F=[["t","Название"],["why","Зачем (why)"],["body","Текст урока"],["sum","Итог"],["ex","Пример"],["code","Код"]];
 function les(){$("view").innerHTML=`<div class="card"><div class="row"><select id="ll" onchange="MA.lfill()"><option value="kaa">Каракалпакский (основной)</option><option value="ru">Русский</option><option value="uz">Узбекский</option><option value="en">English</option></select><select id="li" onchange="MA.lfill()">${ids.map(i=>`<option value="${i}">${i.replace("-",".")} ${esc(TT[+i.split("-")[0]][+i.split("-")[1]])}</option>`).join("")}</select></div>
  <div class="s">Пустое поле = оставить как в сайте. Для других языков пусто = текущий перевод.</div>${F.map(([k,n])=>`<label class="s">${n}</label>${k=="t"?`<input id="f_${k}">`:`<textarea id="f_${k}"></textarea>`}`).join("")}
@@ -39,5 +43,5 @@ let OV={};async function lfill(){const l=$("ll").value,i=$("li").value;if(!Objec
 async function lsave(){const l=$("ll").value,i=$("li").value,f={};F.forEach(([k])=>{const v=$("f_"+k).value;if(v.trim())f[k]=v});
  const row={id:l+":"+i,lang:l,lesson_id:i,fields:f,updated_at:new Date().toISOString()};const {error}=await sb.from("lesson_overrides").upsert(row);if(error)return say(error.message);OV[row.id]=row;say("Сохранено. Ученики увидят после обновления страницы")}
 async function lreset(){const l=$("ll").value,i=$("li").value;if(!confirm("Убрать правки этого урока?"))return;const {error}=await sb.from("lesson_overrides").delete().eq("id",l+":"+i);if(error)return say(error.message);delete OV[l+":"+i];lfill();say("Сброшено")}
-window.MA={mount,rows,blk,del,delHw,addHw,grade,lsave,lreset,lfill};
+window.MA={addAnn,delAnn,mount,rows,blk,del,delHw,addHw,grade,lsave,lreset,lfill};
 })();
