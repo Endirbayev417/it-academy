@@ -2,7 +2,7 @@
 (async()=>{
 const TX={kaa:["📝 Úy tapsırması","⚙️ Admin panel"],ru:["📝 Домашние задания","⚙️ Админ-панель"],uz:["📝 Uy vazifalari","⚙️ Admin panel"],en:["📝 Homework","⚙️ Admin panel"]};
 let adm=false;
-const TG_BOT=""; // ← впишите сюда имя бота без @, например "MyItAcademy_bot"
+const TG_BOT="@itacademysbot"; // ← впишите сюда имя бота без @, например "MyItAcademy_bot"
 const TGT={kaa:{h:"Telegram xabarlandırıwları",d:"Bahalar hám jańalıqlar Telegramǵa keledi.",b:"Telegramdı jalǵaw",code:"Botqa usı kodtı jiberiń:",open:"Botti ashıw",on:"✅ Telegram jalǵanǵan",re:"Jańa kod"},
 ru:{h:"Уведомления в Telegram",d:"Оценки за домашние и новости академии будут приходить в Telegram.",b:"Подключить Telegram",code:"Отправьте боту этот код:",open:"Открыть бота",on:"✅ Telegram подключён",re:"Новый код"},
 uz:{h:"Telegram bildirishnomalari",d:"Baholar va yangiliklar Telegramga keladi.",b:"Telegramni ulash",code:"Botga shu kodni yuboring:",open:"Botni ochish",on:"✅ Telegram ulangan",re:"Yangi kod"},
