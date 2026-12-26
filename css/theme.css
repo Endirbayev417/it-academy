@@ -1,0 +1,41 @@
+/* Тема: плоские панели, фиолетовый акцент, IBM Plex Sans. Чтобы вернуть старый вид, уберите подключение этого файла. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root,:root[data-theme=dark]{--bg:#1b1b21;--c:#24242c;--c2:#2d2d37;--b:#3a3944;--t:#edecf2;--m:#a19fad;--code:#141419;--sh:none}
+:root[data-theme=light]{--bg:#f6f5f9;--c:#fff;--c2:#f1eff6;--b:#e4e1ec;--t:#1c1b29;--m:#66637a;--code:#f6f5f9;--sh:none}
+
+body,:root[data-theme=dark] body{background:var(--bg);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+header,:root[data-theme=dark] header{background:var(--c);border-bottom:1px solid var(--b);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:64px}
+.lg{box-shadow:none}
+
+.card,.sec,:root[data-theme=dark] .card{border-radius:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme=dark] .card:hover{transform:none;border-color:var(--b);box-shadow:none}
+.sec{background:var(--c);border-left-width:4px}
+
+h2,:root[data-theme=light] h2{background:none;color:var(--t);font-weight:700;letter-spacing:-.01em}
+.n{background:none;-webkit-text-fill-color:currentColor;color:var(--a)}
+
+button,select,input,textarea{border-radius:8px}
+button.p{background:var(--ab);box-shadow:none}
+.bar{height:8px}.bar i{background:var(--a);box-shadow:none}
+
+/* список уроков: строки с чередованием, как в таблице */
+.les{border-radius:0;padding:14px 12px}
+.les:nth-of-type(even){background:color-mix(in srgb,var(--c2) 55%,transparent)}
+.les:hover{background:color-mix(in srgb,var(--a) 10%,transparent)}
+
+.tag,.ux-chip{border-radius:999px}
+.hero{border-radius:16px;box-shadow:none;border:1px solid var(--b)}
+#bnav{background:var(--c);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:16px;box-shadow:0 4px 18px #0003}
+#bnav button{border-radius:10px}
+:root[data-theme=dark] #panel{background:var(--c);backdrop-filter:none}
+
+/* экран входа */
+#gate{background:#1b1b21}
+#gate::after{background:none}
+.gc{background:#24242c;border-color:#3a3944;border-radius:16px;box-shadow:0 24px 60px #0008}
+.gc img.gl{box-shadow:none}
+.gc h1{background:none;color:#fff}
+.gc .gl2{color:#b399f5}
+.gbtn{border-radius:8px}

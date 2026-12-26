@@ -3,7 +3,7 @@ const ti=(x,l)=>{l=l||ST.lang;return l=="kaa"?x.t:((TTX[l]&&TTX[l][x.m]&&TTX[l][
 const whyOf=(x,l)=>x.why||tl("fillWhy",l||ST.lang).replace("{m}",MM(x.m,l||ST.lang));
 const bodyOf=(x,l)=>x.body||tl("fillBody",l||ST.lang);
 const dk=()=>new Date().toLocaleDateString("sv");
-const ACC={blue:[["#58a6ff","#1f6feb"],["#0969da","#0969da"]],green:[["#3fb950","#238636"],["#1a7f37","#1a7f37"]],purple:[["#a371f7","#8957e5"],["#8250df","#8250df"]],orange:[["#f0883e","#d1620d"],["#bc4c00","#bc4c00"]],pink:[["#f778ba","#c9348a"],["#bf3989","#bf3989"]]};
+const ACC={blue:[["#ab8cf5","#6d3bc9"],["#5f2fb6","#5f2fb6"]],green:[["#3fb950","#238636"],["#1a7f37","#1a7f37"]],purple:[["#a371f7","#8957e5"],["#8250df","#8250df"]],orange:[["#f0883e","#d1620d"],["#bc4c00","#bc4c00"]],pink:[["#f778ba","#c9348a"],["#bf3989","#bf3989"]]};
 let S={st:{},sc:{},time:0,last:null,qs:{},day:{},fav:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("mia")||"{}"))}catch(e){}
 S.day=S.day||{};S.fav=S.fav||{};
@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id),app=$("app"),esc=s=>String(s).replace(/[
 let view="home",cur=null,filter="",stFilter="all";
 function applySet(){const r=document.documentElement,rs=r.style;let th=ST.theme;if(th=="auto")th=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.dataset.theme=th;r.lang=ST.lang;
 const c=(ACC[ST.accent]||ACC.blue)[th=="light"?1:0];rs.setProperty("--a",c[0]);rs.setProperty("--ab",c[1]);rs.setProperty("--fs",ST.fs+"px");rs.setProperty("--lh",ST.lh);rs.setProperty("--w",ST.w+"px");
-r.dataset.motion=ST.motion?"reduce":"";r.dataset.sticky=ST.sticky?"1":"0";document.querySelector('meta[name="theme-color"]').content=th=="light"?"#ffffff":"#0d1117";if(typeof chrome==="function"&&$("hb-th"))chrome()}
+r.dataset.motion=ST.motion?"reduce":"";r.dataset.sticky=ST.sticky?"1":"0";document.querySelector('meta[name="theme-color"]').content=th=="light"?"#ffffff":"#1b1b21";if(typeof chrome==="function"&&$("hb-th"))chrome()}
 function chrome(){
   $("hb-all").textContent=t("all");
   [["hb-acct","acct"],["hb-set","set"]].forEach(([i,k])=>{$(i).setAttribute("aria-label",t(k));$(i).title=t(k)});
